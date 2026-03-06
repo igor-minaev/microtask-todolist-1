@@ -1,6 +1,19 @@
 import './App.css';
+import {TaskList} from "./TaskList.tsx";
 
-export const App = ()=> {
+type TaskType = {
+    taskId: number
+    title: string
+    isDone: boolean
+}
+
+export type DataType = {
+    title: string
+    tasks: Array<TaskType>
+    students: Array<string>
+}
+
+export const App = () => {
     const data1 = {
         title: "What to do",
         tasks: [
@@ -55,7 +68,7 @@ export const App = ()=> {
             'Ralphie Hebert',
         ]
     }
-    const data2 =   {
+    const data2 = {
         title: "What to learn",
         tasks: [
             {taskId: 1, title: "HTML&CSS", isDone: true},
@@ -117,7 +130,8 @@ export const App = ()=> {
 
     return (
         <div className="App">
-            Здесь должны быть отрисованы данные
+           <TaskList data={data1}/>
+           <TaskList data={data2}/>
         </div>
     );
 }
